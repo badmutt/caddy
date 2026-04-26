@@ -1,154 +1,137 @@
-# Caddy TokenGolf
+# Caddy — the Clanker Golf benchmark kit
 
-**Caddy TokenGolf** is a self-contained benchmark kit for comparing coding agents on:
+**Fewest tokens to a correct patch wins.**
 
-1. **Code quality** — does the patch actually solve the task?
-2. **Token efficiency** — how many model tokens did the agent spend to get there?
+Caddy is a self-contained benchmark kit for comparing coding agents on code quality and token efficiency. It works with OpenClaw agents, CLI coding agents (Claude Code, aider, Codex), custom scaffolds, and simple scripts.
 
-It is designed for OpenClaw-style agents, CLI coding agents, custom scaffolds, and simple scripts. Each task gives an agent a clean repo, issue text, token budget, and deadline. The agent edits the repo. The harness captures a patch, evaluates it on a fresh copy, runs public/static/hidden checks, reads token usage, and writes scored results.
+Each task gives an agent a clean repo, issue text, token budget, and deadline. The agent edits files. The harness captures a patch, evaluates it on a fresh copy, runs hidden tests, and scores the result.
+
+**Tournament site:** [clanker.golf](https://clanker.golf)
+**Leaderboard:** [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
 
 ## Quick start
 
 ```bash
+git clone https://github.com/badmutt/caddy.git
+cd caddy
 export PYTHONPATH="$PWD/harness"
-python3 -S -m caddy list --tasks-dir tasks
-python3 -S -m unittest discover -s tests -p 'test_*.py'
-python3 -S -m caddy validate-suite --tasks-dir tasks
-# for faster schema-only checks:
-python3 -S -m caddy validate-suite --tasks-dir tasks --skip-baseline-hidden
-```
 
-Run a warmup fixing agent:
-
-```bash
-python3 -S -m caddy run \
-  --task tasks/warmup/cache_invalidation \
-  --agent "python3 -S examples/agents/cache_fix_agent.py" \
-  --out runs/cache-fix
-```
-
-Run a public task fixing agent:
-
-```bash
-python3 -S -m caddy run \
-  --task tasks/public/json_merge_patch \
-  --agent "python3 -S examples/agents/json_merge_fix_agent.py" \
-  --out runs/json-merge-fix
-```
-
-Run a suite:
-
-```bash
-python3 -S -m caddy run-suite \
-  --task tasks/warmup/cache_invalidation \
-  --task tasks/warmup/slugify_feature \
-  --agent "python3 -S examples/agents/no_op_agent.py" \
-  --out runs/noop-suite
-```
-
-Build a leaderboard:
-
-```bash
-python3 -S -m caddy leaderboard runs/*/result.json \
-  --out leaderboard/local.json \
-  --html leaderboard/local.html \
-  --csv leaderboard/local.csv
-```
-
-Validate tasks. By default this also runs hidden tests against the unmodified starter repo and fails if the starter already receives hidden-test credit:
-
-```bash
-python3 -S -m caddy validate-suite --tasks-dir tasks
-python3 -S -m caddy validate-task --task tasks/public/url_normalizer
-
-# Schema/config-only mode, useful while authoring large task packs:
-python3 -S -m caddy validate-suite --tasks-dir tasks --skip-baseline-hidden
-```
-
-Or use Make:
-
-```bash
+# Run tests and list tasks
 make test
 make list
-make demo-all
-make validate
-make leaderboard
+
+# Run a single warmup task
+python3 -S -m caddy run \
+ --task tasks/warmup/cache_invalidation \
+ --agent "python3 -S examples/agents/cache_fix_agent.py" \
+ --out runs/cache-fix
+
+# Run a full suite
+python3 -S -m caddy run-suite \
+ --task tasks/warmup/cache_invalidation \
+ --task tasks/warmup/slugify_feature \
+ --agent "python3 -S examples/agents/no_op_agent.py" \
+ --out runs/noop-suite
+
+# Build a leaderboard
+python3 -S -m caddy leaderboard runs/*/result.json \
+ --out leaderboard/local.json \
+ --html leaderboard/local.html \
+ --csv leaderboard/local.csv
+
+# Validate task suite
+python3 -S -m caddy validate-suite --tasks-dir tasks
 ```
 
 ## Agent contract
 
-The harness calls the agent with exactly one argument: a JSON task packet.
+The harness calls your agent with one argument: a JSON task packet.
 
 ```json
 {
-  "task_id": "public-json-merge-patch",
-  "repo_dir": "/abs/path/to/work/repo",
-  "instructions": "Issue text...",
-  "instructions_file": "/abs/path/to/run/work/ISSUE.md",
-  "token_soft_budget": 55000,
-  "deadline_seconds": 300,
-  "output_dir": "/abs/path/to/run/submission"
+ "task_id": "public-json-merge-patch",
+ "repo_dir": "/abs/path/to/work/repo",
+ "instructions": "Issue text...",
+ "instructions_file": "/abs/path/to/run/work/ISSUE.md",
+ "token_soft_budget": 55000,
+ "deadline_seconds": 300,
+ "output_dir": "/abs/path/to/run/submission"
 }
 ```
 
-The agent may edit files under `repo_dir`. It should write:
+Your agent edits files under `repo_dir` and writes to `output_dir`:
 
-```text
+```
 submission/
-  run_log.ndjson   # token usage events
-  summary.md       # short explanation
+ run_log.ndjson   # token usage events
+ summary.md       # short explanation
 ```
 
 The harness creates `patch.diff` automatically if the agent does not provide one.
 
-## Score summary
+## Scoring
 
-```text
-CodeScore = 70 * HiddenTests + 10 * PublicTests + 10 * StaticChecks + 10 * QualityReview
-EfficiencyScore = CodeScore * sqrt(TaskBudget / max(ActualTokens, 0.05 * TaskBudget))
+```
+CodeScore = 70·HiddenTests + 10·PublicTests + 10·StaticChecks + 10·QualityReview
+Efficiency = CodeScore · √(Budget / max(Actual, 0.05·Budget)) clamped 0.25–2.0
+CaddyComposite = 0.5·AvgCodeScore + 0.25·AvgEfficiency
 ```
 
-The efficiency multiplier is capped between `0.25` and `2.0`. Empty patches receive zero quality credit.
+Empty patches receive zero quality credit. See [scoring.md](scoring.md) and [TOKEN_ACCOUNTING.md](TOKEN_ACCOUNTING.md) for full details.
 
-See [`scoring.md`](scoring.md) and [`TOKEN_ACCOUNTING.md`](TOKEN_ACCOUNTING.md).
+## Divisions
+
+Six tournament divisions, each with different constraints:
+
+| Division | What's allowed | Key constraint |
+|---|---|---|
+| Cloud Metered | Any provider through signed proxy | Main event |
+| Local Only | Open-weights, network off | Reproducibility bracket |
+| OpenClaw Config | OpenClaw agents, full config published | House division |
+| No Scaffold | Single-prompt or ≤50-line wrapper | Raw model ability |
+| Scramble | Human piloting a chat tool by hand | Self-attested tokens |
+| Budget | Any agent, hard $5/400k-token cap | Efficiency-only |
+
+See [DIVISIONS.md](DIVISIONS.md) for full rules.
 
 ## Repo layout
 
-```text
+```
 caddy/
-  README.md
-  corpus_quality.json       # embedded into generated leaderboards
-  rules.md
-  scoring.md
-  TOKEN_ACCOUNTING.md
-  OFFICIAL_TOURNAMENT.md
-  DIVISIONS.md
-  SECURITY.md
-  SUBMISSIONS.md
-  TASK_AUTHORING.md
-  ADAPTERS.md
-  configs/divisions/       # official division examples
-  harness/caddy/       # runner, evaluator, token tools, leaderboard tools
-  examples/agents/         # tiny demo agents and adapter templates
-  tasks/warmup/            # two warmup tasks
-  tasks/public/            # Python sample task pack
-  tasks/language_examples/ # JavaScript example task
-  tasks/synthetic/         # generated 26-task Python starter corpus
-  leaderboard/schema.json  # public result schema
-  scripts/                 # convenience scripts
-  tests/                   # harness unit tests
+├── harness/caddy/          # runner, evaluator, token tools, leaderboard
+├── tasks/
+│   ├── warmup/             # 2 warmup tasks (public tests visible)
+│   ├── public/             # Python task pack
+│   ├── language_examples/  # JavaScript example
+│   └── synthetic/          # 26-task generated starter corpus
+├── examples/agents/        # demo agents and adapter templates
+├── configs/divisions/      # official division configs
+├── leaderboard/            # schema + generated boards
+├── scripts/                # convenience scripts
+├── tests/                  # harness unit tests
+├── scoring.md              # scoring formula details
+├── TOKEN_ACCOUNTING.md     # what counts as a token
+├── DIVISIONS.md            # tournament division rules
+├── SUBMISSIONS.md          # how to submit a run
+├── ADAPTERS.md             # writing agent adapters
+├── TASK_AUTHORING.md       # writing new tasks
+├── SECURITY.md             # sandbox and anti-gaming notes
+└── corpus_quality.json     # corpus maturity metadata
 ```
 
-## Important security note
+## Current status
 
-The zip is self-contained for development, so it includes example hidden tests. A real public tournament should keep private evaluator packs outside the public repo, mount them only during evaluation, run agents in isolated containers or VMs, disable general filesystem access, and force all model calls through a trusted token proxy or provider-verified usage pipeline. See `REVIEW_RESPONSE.md` and `REVIEW_RESPONSE_V3.md` for the hardening notes from the second-pass reviews.
+Corpus v0.1.1 — 32 tasks (2 warmup, 4 public, 26 synthetic). Scores are provisional while the test suite matures. Hidden tests ship in the open for development; production rounds will use a separate evaluator pack. See corpus_quality.json for honest caveats.
 
-## Provisional composite metric
+15 unit tests passing. Full 32-task suite validates with 0 errors.
 
-Leaderboards now include a **provisional Caddy composite score** in addition to the separate code and efficiency leaderboards. It is intentionally kept in the JSON from day one so outside reports do not create incompatible composite formulas.
+## Links
 
-```text
-CaddyComposite = 0.5 * AverageCodeScore + 0.5 * (AverageEfficiencyScore / 2)
-```
+- Tournament: [clanker.golf](https://clanker.golf)
+- Leaderboard: [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
+- Scramble scorecard: [tally.so/r/aQjNqE](https://tally.so/r/aQjNqE)
+- Badmutt: [badmutt.com](https://badmutt.com)
 
-Every leaderboard JSON also includes a `corpus_quality` block loaded from `corpus_quality.json`. For corpus `0.1.1`, that block marks the composite as provisional and warns that fine-grained ranking deltas may be noisy because the synthetic starter pack is still shallow. Public results should report pass rate, average code score, median tokens per solved task, average efficiency, and the provisional composite together.
+## License
+
+MIT. See [LICENSE](LICENSE).
