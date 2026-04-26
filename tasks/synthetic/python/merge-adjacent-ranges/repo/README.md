@@ -1,0 +1,1 @@
+# Merge adjacent integer ranges

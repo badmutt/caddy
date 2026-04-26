@@ -1,0 +1,499 @@
+{
+  "schema_version": "1.1",
+  "solved_threshold": 80.0,
+  "corpus_quality": {
+    "corpus_version": "0.1.1",
+    "kit_version": "0.1.2",
+    "task_count": 32,
+    "handcrafted_task_count": 6,
+    "synthetic_task_count": 26,
+    "single_assertion_hidden_tasks": 14,
+    "single_assertion_hidden_tasks_scope": "synthetic_hidden_tests_reviewed",
+    "provisional": true,
+    "caveat": "Fine-grained ranking deltas may be noise-dominated on corpus v0.1.1; report pass rate, average code score, median tokens, and average efficiency alongside the composite score.",
+    "recommended_reporting": [
+      "pass_rate_hidden_1_0_across_32_tasks",
+      "average_code_score_on_6_handcrafted_tasks",
+      "median_tokens_per_solved_task_across_32_tasks",
+      "average_efficiency_score_gated_by_code_floor",
+      "provisional_caddy_composite_score"
+    ],
+    "notes": [
+      "The composite score is intentionally retained from day one so external reports do not invent incompatible formulas.",
+      "The provisional tag should remain until the corpus has deeper per-task assertion coverage and more repo-scale tasks."
+    ],
+    "source": "corpus_quality.json"
+  },
+  "caddy_composite_definition": {
+    "name": "Caddy composite score",
+    "status": "provisional",
+    "formula": "0.5 * average_code_score + 0.5 * (average_efficiency_score / 2)",
+    "range": "0..100 under the default capped efficiency formula",
+    "reason": "Keeps one public Caddy reference metric while preserving code and efficiency as separate primary axes.",
+    "interpretation_warning": "Use pass rate, average code score, median tokens, and average efficiency for serious comparisons; treat small composite deltas as directional on corpus v0.1.x."
+  },
+  "agent_leaderboard_by_caddy_composite": [
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/cache_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1430,
+      "total_tokens": 1430,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/slug_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1740,
+      "total_tokens": 1740,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.056,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/json_merge_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1890,
+      "total_tokens": 1890,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/js_query_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2120,
+      "total_tokens": 2120,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.064,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/url_norm_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2200,
+      "total_tokens": 2200,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.058,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/csv_stats_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2440,
+      "total_tokens": 2440,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    }
+  ],
+  "agent_leaderboard_by_code": [
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/cache_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1430,
+      "total_tokens": 1430,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/slug_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1740,
+      "total_tokens": 1740,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.056,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/json_merge_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1890,
+      "total_tokens": 1890,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/js_query_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2120,
+      "total_tokens": 2120,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.064,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/url_norm_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2200,
+      "total_tokens": 2200,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.058,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/csv_stats_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2440,
+      "total_tokens": 2440,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    }
+  ],
+  "agent_leaderboard_by_efficiency": [
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/cache_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1430,
+      "total_tokens": 1430,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/csv_stats_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2440,
+      "total_tokens": 2440,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/js_query_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2120,
+      "total_tokens": 2120,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.064,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/json_merge_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1890,
+      "total_tokens": 1890,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.059,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/slug_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 1740,
+      "total_tokens": 1740,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.056,
+      "disqualifications": 0
+    },
+    {
+      "agent": "/usr/bin/python3 -S examples/agents/url_norm_fix_agent.py",
+      "task_count": 1,
+      "average_code_score": 100.0,
+      "average_efficiency_score": 200.0,
+      "caddy_composite_score": 100.0,
+      "caddy_composite_status": "provisional",
+      "caddy_composite_components": {
+        "average_code_score": 100.0,
+        "average_efficiency_score": 200.0,
+        "efficiency_score_normalized_0_100": 100.0
+      },
+      "pass_rate": 1.0,
+      "median_tokens_per_solved_task": 2200,
+      "total_tokens": 2200,
+      "total_cost_usd": 0.0,
+      "total_wall_time_seconds": 0.058,
+      "disqualifications": 0
+    }
+  ],
+  "runs": [
+    {
+      "path": "runs/js-query-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/js_query_fix_agent.py",
+      "task_id": "example-js-query-params",
+      "language": "javascript",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 2120,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.064,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "js-query-demo-script"
+    },
+    {
+      "path": "runs/csv-stats-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/csv_stats_fix_agent.py",
+      "task_id": "public-csv-numeric-summary",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 2440,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.059,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "csv-stats-demo-script"
+    },
+    {
+      "path": "runs/json-merge-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/json_merge_fix_agent.py",
+      "task_id": "public-json-merge-patch",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 1890,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.059,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "json-merge-demo-script"
+    },
+    {
+      "path": "runs/url-norm-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/url_norm_fix_agent.py",
+      "task_id": "public-url-normalizer",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 2200,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.058,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "url-norm-demo-script"
+    },
+    {
+      "path": "runs/cache-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/cache_fix_agent.py",
+      "task_id": "warmup-cache-invalidation",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "warmup",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 1430,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.059,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "cache-fix-demo-script"
+    },
+    {
+      "path": "runs/slug-fix/result.json",
+      "agent": "/usr/bin/python3 -S examples/agents/slug_fix_agent.py",
+      "task_id": "warmup-slugify-feature",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "warmup",
+      "code_score": 100.0,
+      "efficiency_score": 200.0,
+      "actual_tokens": 1740,
+      "cost_usd": 0.0,
+      "wall_time_seconds": 0.056,
+      "disqualified": false,
+      "hidden_score": 1.0,
+      "public_score": 1.0,
+      "static_score": 1.0,
+      "quality_score": 1.0,
+      "models_used": "slug-fix-demo-script"
+    }
+  ]
+}

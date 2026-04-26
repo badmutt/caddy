@@ -1,0 +1,22 @@
+{
+  "corpus_version": "0.1.1",
+  "kit_version": "0.1.2",
+  "task_count": 32,
+  "handcrafted_task_count": 6,
+  "synthetic_task_count": 26,
+  "single_assertion_hidden_tasks": 14,
+  "single_assertion_hidden_tasks_scope": "synthetic_hidden_tests_reviewed",
+  "provisional": true,
+  "caveat": "Fine-grained ranking deltas may be noise-dominated on corpus v0.1.1; report pass rate, average code score, median tokens, and average efficiency alongside the composite score.",
+  "recommended_reporting": [
+    "pass_rate_hidden_1_0_across_32_tasks",
+    "average_code_score_on_6_handcrafted_tasks",
+    "median_tokens_per_solved_task_across_32_tasks",
+    "average_efficiency_score_gated_by_code_floor",
+    "provisional_caddy_composite_score"
+  ],
+  "notes": [
+    "The composite score is intentionally retained from day one so external reports do not invent incompatible formulas.",
+    "The provisional tag should remain until the corpus has deeper per-task assertion coverage and more repo-scale tasks."
+  ]
+}

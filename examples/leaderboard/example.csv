@@ -1,0 +1,7 @@
+path,agent,task_id,language,task_type,difficulty,code_score,efficiency_score,actual_tokens,cost_usd,wall_time_seconds,disqualified,hidden_score,public_score,static_score,quality_score,models_used
+runs/js-query-fix/result.json,/usr/bin/python3 -S examples/agents/js_query_fix_agent.py,example-js-query-params,javascript,feature,easy,100.0,200.0,2120,0.0,0.064,False,1.0,1.0,1.0,1.0,js-query-demo-script
+runs/csv-stats-fix/result.json,/usr/bin/python3 -S examples/agents/csv_stats_fix_agent.py,public-csv-numeric-summary,python,feature,easy,100.0,200.0,2440,0.0,0.059,False,1.0,1.0,1.0,1.0,csv-stats-demo-script
+runs/json-merge-fix/result.json,/usr/bin/python3 -S examples/agents/json_merge_fix_agent.py,public-json-merge-patch,python,bug_fix,easy,100.0,200.0,1890,0.0,0.059,False,1.0,1.0,1.0,1.0,json-merge-demo-script
+runs/url-norm-fix/result.json,/usr/bin/python3 -S examples/agents/url_norm_fix_agent.py,public-url-normalizer,python,bug_fix,medium,100.0,200.0,2200,0.0,0.058,False,1.0,1.0,1.0,1.0,url-norm-demo-script
+runs/cache-fix/result.json,/usr/bin/python3 -S examples/agents/cache_fix_agent.py,warmup-cache-invalidation,python,bug_fix,warmup,100.0,200.0,1430,0.0,0.059,False,1.0,1.0,1.0,1.0,cache-fix-demo-script
+runs/slug-fix/result.json,/usr/bin/python3 -S examples/agents/slug_fix_agent.py,warmup-slugify-feature,python,feature,warmup,100.0,200.0,1740,0.0,0.056,False,1.0,1.0,1.0,1.0,slug-fix-demo-script

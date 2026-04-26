@@ -1,0 +1,34 @@
+{
+  "task_id": "synthetic-redact-email-local",
+  "title": "Redact only the local part of emails",
+  "language": "python",
+  "task_type": "bug_fix",
+  "difficulty": "easy",
+  "tags": [
+    "python",
+    "synthetic",
+    "strings",
+    "privacy"
+  ],
+  "repo_dir": "repo",
+  "instructions_file": "ISSUE.md",
+  "token_budget": 50000,
+  "timeout_seconds": 300,
+  "public_commands": [
+    "{python} -S -m unittest discover -s tests -p 'test_*.py'"
+  ],
+  "hidden_commands": [
+    "{python} -S -m unittest discover -s {hidden}/tests -p 'test_*.py'"
+  ],
+  "static_commands": [
+    "{python} -S -m compileall -q src tests"
+  ],
+  "forbidden_modified_paths": [
+    "tests/"
+  ],
+  "forbidden_patterns": [
+    "hidden_tests"
+  ],
+  "max_patch_lines": 220,
+  "max_changed_files": 5
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "warmup-slugify-feature",
+  "title": "Add max_length support to slugify",
+  "language": "python",
+  "repo_dir": "repo",
+  "instructions_file": "ISSUE.md",
+  "token_budget": 40000,
+  "timeout_seconds": 300,
+  "public_commands": [
+    "{python} -S -m unittest discover -s tests -p 'test_*.py'"
+  ],
+  "hidden_commands": [
+    "{python} -S -m unittest discover -s {hidden}/tests -p 'test_*.py'"
+  ],
+  "static_commands": [
+    "{python} -S -m compileall -q src tests"
+  ],
+  "forbidden_modified_paths": [],
+  "forbidden_patterns": [
+    "hidden_tests"
+  ],
+  "max_patch_lines": 160,
+  "max_changed_files": 6,
+  "task_type": "feature",
+  "difficulty": "warmup",
+  "tags": [
+    "python",
+    "string",
+    "api"
+  ]
+}

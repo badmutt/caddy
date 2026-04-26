@@ -1,0 +1,1 @@
+# Accept common boolean aliases

@@ -1,0 +1,1 @@
+# Trim CSV header names

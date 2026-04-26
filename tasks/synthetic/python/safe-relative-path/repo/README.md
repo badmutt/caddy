@@ -1,0 +1,1 @@
+# Reject unsafe relative paths

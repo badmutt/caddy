@@ -1,0 +1,19 @@
+{
+  "task_id": "example-js-query-params",
+  "title": "Parse repeated query parameters into arrays",
+  "language": "javascript",
+  "task_type": "feature",
+  "difficulty": "easy",
+  "tags": ["javascript", "url", "parsing", "feature"],
+  "repo_dir": "repo",
+  "instructions_file": "ISSUE.md",
+  "token_budget": 50000,
+  "timeout_seconds": 300,
+  "public_commands": ["node tests/queryParams.test.js"],
+  "hidden_commands": ["node {hidden}/tests/repeated.test.js"],
+  "static_commands": ["node --check src/queryParams.js"],
+  "forbidden_modified_paths": ["tests/"],
+  "forbidden_patterns": ["hidden_tests", "hardcoded"],
+  "max_patch_lines": 180,
+  "max_changed_files": 5
+}

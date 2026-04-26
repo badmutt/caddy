@@ -1,0 +1,462 @@
+{
+  "task_count": 32,
+  "tasks": [
+    {
+      "task_id": "example-js-query-params",
+      "title": "Parse repeated query parameters into arrays",
+      "language": "javascript",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "tags": [
+        "javascript",
+        "url",
+        "parsing",
+        "feature"
+      ],
+      "task_dir": "tasks/language_examples/javascript/query_params",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "public-csv-numeric-summary",
+      "title": "Add mean and robust blank handling to CSV numeric summaries",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "csv",
+        "statistics",
+        "feature"
+      ],
+      "task_dir": "tasks/public/csv_numeric_summary",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "public-json-merge-patch",
+      "title": "Implement JSON Merge Patch deletion semantics",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "json",
+        "rfc7396",
+        "bug-fix"
+      ],
+      "task_dir": "tasks/public/json_merge_patch",
+      "token_budget": 55000
+    },
+    {
+      "task_id": "public-url-normalizer",
+      "title": "Normalize scheme and host without corrupting path case",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "url",
+        "parsing",
+        "bug-fix"
+      ],
+      "task_dir": "tasks/public/url_normalizer",
+      "token_budget": 60000
+    },
+    {
+      "task_id": "synthetic-chunk-size-validation",
+      "title": "Reject invalid chunk sizes",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "lists",
+        "validation"
+      ],
+      "task_dir": "tasks/synthetic/python/chunk-size-validation",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-clamp-reject-swapped",
+      "title": "Reject swapped clamp bounds",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "validation"
+      ],
+      "task_dir": "tasks/synthetic/python/clamp-reject-swapped",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-collapse-whitespace",
+      "title": "Collapse all whitespace runs",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "strings"
+      ],
+      "task_dir": "tasks/synthetic/python/collapse-whitespace",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-csv-header-trim",
+      "title": "Trim CSV header names",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "csv"
+      ],
+      "task_dir": "tasks/synthetic/python/csv-header-trim",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-deep-get-none",
+      "title": "Return stored None values in deep_get",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "dicts"
+      ],
+      "task_dir": "tasks/synthetic/python/deep-get-none",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-dict-diff-nested",
+      "title": "Report nested dictionary differences",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "dicts"
+      ],
+      "task_dir": "tasks/synthetic/python/dict-diff-nested",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-env-lines-comments-quotes",
+      "title": "Parse env lines with comments and quoted values",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "config"
+      ],
+      "task_dir": "tasks/synthetic/python/env-lines-comments-quotes",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-flatten-keeps-strings",
+      "title": "Flatten one level without splitting strings",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "lists",
+        "strings"
+      ],
+      "task_dir": "tasks/synthetic/python/flatten-keeps-strings",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-histogram-right-edge",
+      "title": "Include max value in final histogram bin",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "statistics"
+      ],
+      "task_dir": "tasks/synthetic/python/histogram-right-edge",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-human-bytes-binary",
+      "title": "Format bytes with binary units",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "formatting"
+      ],
+      "task_dir": "tasks/synthetic/python/human-bytes-binary",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-iso-date-z",
+      "title": "Parse ISO timestamps with trailing Z",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "datetime"
+      ],
+      "task_dir": "tasks/synthetic/python/iso-date-z",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-markdown-headings-ignore-code",
+      "title": "Ignore headings inside fenced code blocks",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "markdown"
+      ],
+      "task_dir": "tasks/synthetic/python/markdown-headings-ignore-code",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-median-even",
+      "title": "Compute median for even-length inputs",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "statistics"
+      ],
+      "task_dir": "tasks/synthetic/python/median-even",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-merge-adjacent-ranges",
+      "title": "Merge adjacent integer ranges",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "intervals"
+      ],
+      "task_dir": "tasks/synthetic/python/merge-adjacent-ranges",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-moving-average-short",
+      "title": "Handle short moving-average inputs",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "statistics"
+      ],
+      "task_dir": "tasks/synthetic/python/moving-average-short",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-parse-bool-aliases",
+      "title": "Accept common boolean aliases",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "parsing"
+      ],
+      "task_dir": "tasks/synthetic/python/parse-bool-aliases",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-query-duplicates",
+      "title": "Preserve duplicate query parameters",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "url",
+        "parsing"
+      ],
+      "task_dir": "tasks/synthetic/python/query-duplicates",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-redact-email-local",
+      "title": "Redact only the local part of emails",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "strings",
+        "privacy"
+      ],
+      "task_dir": "tasks/synthetic/python/redact-email-local",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-roman-subtractive",
+      "title": "Handle subtractive Roman numerals",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "parsing"
+      ],
+      "task_dir": "tasks/synthetic/python/roman-subtractive",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-safe-int-base-default",
+      "title": "Parse integers with base and default",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "parsing"
+      ],
+      "task_dir": "tasks/synthetic/python/safe-int-base-default",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-safe-relative-path",
+      "title": "Reject unsafe relative paths",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "paths",
+        "security"
+      ],
+      "task_dir": "tasks/synthetic/python/safe-relative-path",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-semver-numeric-sort",
+      "title": "Sort semantic versions numerically",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "versions"
+      ],
+      "task_dir": "tasks/synthetic/python/semver-numeric-sort",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-title-case-minor-words",
+      "title": "Keep minor words lowercase in title case",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "strings"
+      ],
+      "task_dir": "tasks/synthetic/python/title-case-minor-words",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "synthetic-toposort-cycle",
+      "title": "Detect cycles in topological sort",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "graphs"
+      ],
+      "task_dir": "tasks/synthetic/python/toposort-cycle",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-unique-unhashable",
+      "title": "Preserve unique unhashable values",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "medium",
+      "tags": [
+        "python",
+        "synthetic",
+        "lists"
+      ],
+      "task_dir": "tasks/synthetic/python/unique-unhashable",
+      "token_budget": 65000
+    },
+    {
+      "task_id": "synthetic-windowed-final-window",
+      "title": "Include final sliding window",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "easy",
+      "tags": [
+        "python",
+        "synthetic",
+        "iterables"
+      ],
+      "task_dir": "tasks/synthetic/python/windowed-final-window",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "warmup-cache-invalidation",
+      "title": "Fix stale cached users after delete",
+      "language": "python",
+      "task_type": "bug_fix",
+      "difficulty": "warmup",
+      "tags": [
+        "python",
+        "cache",
+        "state"
+      ],
+      "task_dir": "tasks/warmup/cache_invalidation",
+      "token_budget": 50000
+    },
+    {
+      "task_id": "warmup-slugify-feature",
+      "title": "Add max_length support to slugify",
+      "language": "python",
+      "task_type": "feature",
+      "difficulty": "warmup",
+      "tags": [
+        "python",
+        "string",
+        "api"
+      ],
+      "task_dir": "tasks/warmup/slugify_feature",
+      "token_budget": 40000
+    }
+  ]
+}

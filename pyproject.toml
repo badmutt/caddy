@@ -1,0 +1,8 @@
+[project]
+name = "caddy"
+version = "0.1.2"
+description = "Token-efficiency benchmark scaffold for coding agents"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["harness"]

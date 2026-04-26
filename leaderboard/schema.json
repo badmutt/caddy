@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Caddy Leaderboard",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "solved_threshold",
+    "corpus_quality",
+    "caddy_composite_definition",
+    "agent_leaderboard_by_caddy_composite",
+    "agent_leaderboard_by_code",
+    "agent_leaderboard_by_efficiency",
+    "runs"
+  ],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "solved_threshold": {"type": "number"},
+    "corpus_quality": {"$ref": "#/$defs/corpus_quality"},
+    "caddy_composite_definition": {"$ref": "#/$defs/composite_definition"},
+    "agent_leaderboard_by_caddy_composite": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/agent_summary"}
+    },
+    "agent_leaderboard_by_code": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/agent_summary"}
+    },
+    "agent_leaderboard_by_efficiency": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/agent_summary"}
+    },
+    "runs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/run"}
+    }
+  },
+  "$defs": {
+    "corpus_quality": {
+      "type": "object",
+      "required": ["provisional", "caveat"],
+      "properties": {
+        "corpus_version": {"type": ["string", "null"]},
+        "kit_version": {"type": ["string", "null"]},
+        "task_count": {"type": ["integer", "null"], "minimum": 0},
+        "handcrafted_task_count": {"type": ["integer", "null"], "minimum": 0},
+        "synthetic_task_count": {"type": ["integer", "null"], "minimum": 0},
+        "single_assertion_hidden_tasks": {"type": ["integer", "null"], "minimum": 0},
+        "single_assertion_hidden_tasks_scope": {"type": "string"},
+        "synthetic_single_assertion_hidden_tasks": {"type": ["integer", "null"], "minimum": 0},
+        "provisional": {"type": "boolean"},
+        "caveat": {"type": "string"},
+        "recommended_reporting": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "composite_definition": {
+      "type": "object",
+      "required": ["name", "status", "formula"],
+      "properties": {
+        "name": {"type": "string"},
+        "status": {"type": "string"},
+        "formula": {"type": "string"},
+        "range": {"type": "string"},
+        "reason": {"type": "string"},
+        "interpretation_warning": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "agent_summary": {
+      "type": "object",
+      "required": [
+        "agent",
+        "task_count",
+        "average_code_score",
+        "average_efficiency_score",
+        "caddy_composite_score",
+        "pass_rate",
+        "median_tokens_per_solved_task",
+        "total_tokens"
+      ],
+      "properties": {
+        "agent": {"type": "string"},
+        "task_count": {"type": "integer", "minimum": 0},
+        "average_code_score": {"type": "number", "minimum": 0},
+        "average_efficiency_score": {"type": "number", "minimum": 0},
+        "caddy_composite_score": {"type": "number", "minimum": 0},
+        "caddy_composite_status": {"type": "string"},
+        "caddy_composite_components": {"type": "object"},
+        "pass_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "median_tokens_per_solved_task": {"type": "number", "minimum": 0},
+        "total_tokens": {"type": "integer", "minimum": 0},
+        "total_cost_usd": {"type": "number", "minimum": 0},
+        "total_wall_time_seconds": {"type": "number", "minimum": 0},
+        "disqualifications": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": true
+    },
+    "run": {
+      "type": "object",
+      "required": ["agent", "task_id", "code_score", "efficiency_score", "actual_tokens", "disqualified"],
+      "properties": {
+        "path": {"type": "string"},
+        "agent": {"type": "string"},
+        "task_id": {"type": "string"},
+        "language": {"type": "string"},
+        "task_type": {"type": "string"},
+        "difficulty": {"type": "string"},
+        "code_score": {"type": "number"},
+        "efficiency_score": {"type": "number"},
+        "actual_tokens": {"type": "integer"},
+        "cost_usd": {"type": "number"},
+        "wall_time_seconds": {"type": "number"},
+        "disqualified": {"type": "boolean"},
+        "hidden_score": {"type": "number"},
+        "public_score": {"type": "number"},
+        "static_score": {"type": "number"},
+        "quality_score": {"type": "number"},
+        "models_used": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  }
+}
