@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 import json
+import os
 
 
 @dataclass(frozen=True)
@@ -47,6 +48,11 @@ class TaskSpec:
 
     @property
     def hidden_dir(self) -> Path:
+        root = os.environ.get("CADDY_PRIVATE_HIDDEN_ROOT")
+        if root:
+            cand = Path(root) / self.task_id
+            if cand.exists():
+                return cand
         return self.task_dir / "evaluator" / "hidden_tests"
 
     @property
