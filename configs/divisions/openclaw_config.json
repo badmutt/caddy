@@ -1,9 +1,0 @@
-{
-  "division": "openclaw-config",
-  "description": "OpenClaw-based agents. Entrants publish OpenClaw version, tools, permissions, model routing, and prompts/config.",
-  "network": "proxy-only",
-  "requires_token_proxy": true,
-  "requires_signed_token_logs": true,
-  "requires_openclaw_config": true,
-  "max_attempts_per_task": 2
-}

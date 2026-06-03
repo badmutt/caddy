@@ -1,9 +1,0 @@
-{
-  "division": "local-only",
-  "description": "Open weights or local models only. Network disabled except optional local model endpoint.",
-  "network": "none",
-  "requires_token_proxy": false,
-  "requires_published_config": true,
-  "allowed_model_sources": ["local"],
-  "max_attempts_per_task": 2
-}

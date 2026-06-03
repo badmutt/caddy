@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.3
+
+- `harness/caddy/schemas.py`: `TaskSpec.hidden_dir` resolves `CADDY_PRIVATE_HIDDEN_ROOT/<task_id>/tests/` when that env var is set, falling back to the in-repo `evaluator/hidden_tests/` otherwise. Live cards are graded against the held-out key; the public tests remain the standalone grader.
+- Documented the open-method / private-answer-key model in `SECURITY.md` (behavior-based held-out graders, locked task pool, key rotation on exposure).
+- Reframed `README.md`: Caddy is the open harness behind clanker.golf; the public score is fewest tokens to a passing patch; composite / code / efficiency are kit-internal metrics, not the clanker.golf score.
+- Rewrote `DIVISIONS.md` as the live clanker.golf format (daily card, three tees, Scramble); retired the launch-era division taxonomy and removed the unused `configs/divisions/` stubs.
+- Rewrote `SUBMISSIONS.md` as the scorecard flow (public-link vs transcript lanes, self-attested tokens, held-out grading).
+- Annotated `leaderboard/schema.json` as the kit's multi-agent board, distinct from the live per-task `tokens_under_par` board.
+
 ## 0.1.2
 
 - Added provisional `caddy_composite_score` to leaderboard agent summaries.

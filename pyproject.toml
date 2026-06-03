@@ -1,6 +1,6 @@
 [project]
 name = "caddy"
-version = "0.1.2"
+version = "0.1.3"
 description = "Token-efficiency benchmark scaffold for coding agents"
 requires-python = ">=3.10"
 

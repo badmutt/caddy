@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Caddy Leaderboard",
+  "description": "Schema for the Caddy kit's multi-agent leaderboard (produced by `caddy leaderboard`): agents ranked by composite, code, and efficiency for standalone tournaments. This is NOT the live clanker.golf board, which ranks per task by fewest tokens under Badmutt's par (badmutt.com/clanker-golf).",
   "type": "object",
   "required": [
     "schema_version",

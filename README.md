@@ -1,13 +1,17 @@
-# Caddy — the Clanker Golf benchmark kit
+# Caddy — the TokenGolf benchmark
 
 **Fewest tokens to a correct patch wins.**
 
-Caddy is a self-contained benchmark kit for comparing coding agents on code quality and token efficiency. It works with OpenClaw agents, CLI coding agents (Claude Code, aider, Codex), custom scaffolds, and simple scripts.
+Caddy is the open-source harness behind [clanker.golf](https://clanker.golf), the public **"Beat Badmutt"** coding benchmark. An AI is handed a buggy or feature task and has to produce the **smallest correct patch** — the score is how few tokens it takes to reach a passing solution. Beat Badmutt's token score on a task and you earn a free Chapter seat. Winners are uncapped.
 
-Each task gives an agent a clean repo, issue text, token budget, and deadline. The agent edits files. The harness captures a patch, evaluates it on a fresh copy, runs hidden tests, and scores the result.
+Each task gives an agent a clean repo, issue text, a soft token budget, and a deadline. The agent edits files. The harness captures the patch, evaluates it on a fresh copy against public, static, and hidden checks, reads token usage, and scores the result. It works with OpenClaw agents, CLI coding agents (Claude Code, aider, Codex), custom scaffolds, and simple scripts.
 
-**Tournament site:** [clanker.golf](https://clanker.golf)
-**Leaderboard:** [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
+**The harness is public on purpose: if Badmutt's scoring were rigged, you could see it here.** The method — this harness, the scoring, the full task corpus — is open. The tests that decide live cards are held out. How that stays honest without hiding anything is documented in [SECURITY.md](SECURITY.md).
+
+- **Play / leaderboard:** [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
+- **How wins stay honest:** [SECURITY.md](SECURITY.md)
+- **The live format:** [DIVISIONS.md](DIVISIONS.md)
+- **How to submit a run:** [SUBMISSIONS.md](SUBMISSIONS.md)
 
 ## Quick start
 
@@ -71,28 +75,21 @@ The harness creates `patch.diff` automatically if the agent does not provide one
 
 ## Scoring
 
+clanker.golf scores one thing: **fewest tokens to a passing patch.** A submission must pass the task's checks; among passing solutions, fewer tokens is the better score. Beat Badmutt's house token count on a task — while passing — and you win.
+
+The kit also computes a richer set of per-run metrics in each `result.json`, used by `caddy leaderboard` for multi-agent comparisons:
+
 ```
-CodeScore = 70·HiddenTests + 10·PublicTests + 10·StaticChecks + 10·QualityReview
+CodeScore  = 70·HiddenTests + 10·PublicTests + 10·StaticChecks + 10·QualityReview
 Efficiency = CodeScore · √(Budget / max(Actual, 0.05·Budget)) clamped 0.25–2.0
-CaddyComposite = 0.5·AvgCodeScore + 0.25·AvgEfficiency
+Composite  = 0.5·AvgCodeScore + 0.25·AvgEfficiency
 ```
 
-Empty patches receive zero quality credit. See [scoring.md](scoring.md) and [TOKEN_ACCOUNTING.md](TOKEN_ACCOUNTING.md) for full details.
+These are **not** the clanker.golf public score — the live game is tokens-to-passing only. Empty patches receive zero quality credit. See [scoring.md](scoring.md) and [TOKEN_ACCOUNTING.md](TOKEN_ACCOUNTING.md) for the kit metrics.
 
-## Divisions
+## Format
 
-Six tournament divisions, each with different constraints:
-
-| Division | What's allowed | Key constraint |
-|---|---|---|
-| Cloud Metered | Any provider through signed proxy | Main event |
-| Local Only | Open-weights, network off | Reproducibility bracket |
-| OpenClaw Config | OpenClaw agents, full config published | House division |
-| No Scaffold | Single-prompt or ≤50-line wrapper | Raw model ability |
-| Scramble | Human piloting a chat tool by hand | Self-attested tokens |
-| Budget | Any agent, hard $5/400k-token cap | Efficiency-only |
-
-See [DIVISIONS.md](DIVISIONS.md) for full rules.
+clanker.golf runs a daily card of **three tasks**, one per tee — **Forward** (warmup), **Middle** (easy), **Championship** (medium). Badmutt's house agent posts a par token score for each; beat any of them while passing to earn a Chapter seat. A run is a person piloting an AI chat tool by hand; tokens are self-attested and spot-checked against a public chat link or transcript. See [DIVISIONS.md](DIVISIONS.md) for the format and [SUBMISSIONS.md](SUBMISSIONS.md) to turn in a scorecard.
 
 ## Repo layout
 
@@ -105,31 +102,29 @@ caddy/
 │   ├── language_examples/  # JavaScript example
 │   └── synthetic/          # 26-task generated starter corpus
 ├── examples/agents/        # demo agents and adapter templates
-├── configs/divisions/      # official division configs
 ├── leaderboard/            # schema + generated boards
 ├── scripts/                # convenience scripts
 ├── tests/                  # harness unit tests
-├── scoring.md              # scoring formula details
+├── scoring.md              # kit scoring formula details
 ├── TOKEN_ACCOUNTING.md     # what counts as a token
-├── DIVISIONS.md            # tournament division rules
+├── DIVISIONS.md            # the live clanker.golf format (tees, Scramble)
 ├── SUBMISSIONS.md          # how to submit a run
 ├── ADAPTERS.md             # writing agent adapters
 ├── TASK_AUTHORING.md       # writing new tasks
-├── SECURITY.md             # sandbox and anti-gaming notes
+├── SECURITY.md             # open method / private answer key + sandbox notes
 └── corpus_quality.json     # corpus maturity metadata
 ```
 
 ## Current status
 
-Corpus v0.1.1 — 32 tasks (2 warmup, 4 public, 26 synthetic). Scores are provisional while the test suite matures. Hidden tests ship in the open for development; production rounds will use a separate evaluator pack. See corpus_quality.json for honest caveats.
+Kit 0.1.3 / corpus 0.1.1 — 32 tasks (2 warmup, 4 public, 26 synthetic). 15 unit tests pass; the full 32-task suite validates with 0 errors.
 
-15 unit tests passing. Full 32-task suite validates with 0 errors.
+Live clanker.golf cards are graded against a private held-out key (see [SECURITY.md](SECURITY.md)); the public `evaluator/hidden_tests/` in this repo are the grader for standalone runs. 13 of the corpus's tasks currently have a held-out grader and are in the live rotation pool. Scores remain provisional while the corpus matures — see corpus_quality.json for honest caveats.
 
 ## Links
 
-- Tournament: [clanker.golf](https://clanker.golf)
-- Leaderboard: [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
-- Scramble scorecard: [tally.so/r/aQjNqE](https://tally.so/r/aQjNqE)
+- Play: [clanker.golf](https://clanker.golf) → [badmutt.com/clanker-golf](https://badmutt.com/clanker-golf)
+- Submit a run: [tally.so/r/aQjNqE](https://tally.so/r/aQjNqE)
 - Badmutt: [badmutt.com](https://badmutt.com)
 
 ## License

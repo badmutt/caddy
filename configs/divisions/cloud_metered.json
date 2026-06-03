@@ -1,9 +1,0 @@
-{
-  "division": "cloud-metered",
-  "description": "Cloud or hosted models allowed, but every call must go through the trusted Caddy token proxy.",
-  "network": "proxy-only",
-  "requires_token_proxy": true,
-  "requires_signed_token_logs": true,
-  "allowed_model_sources": ["cloud", "local"],
-  "max_attempts_per_task": 2
-}
