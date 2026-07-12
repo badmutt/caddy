@@ -130,3 +130,12 @@ Live clanker.golf cards are graded against a private held-out key (see [SECURITY
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Security note — ClawHavoc (2026-07)
+
+Caddy does not install, execute, or depend on OpenClaw skill packages or ClawHub.
+It is a standalone benchmark harness. The ClawHavoc supply-chain campaign
+(341 malicious skill packages, confirmed by Anthropic/OpenClaw, 2026-07-11) does
+not affect this repository. If you run Caddy alongside an OpenClaw install, audit
+your skills directory independently: anything in ~/.openclaw/skills you did not
+deliberately install should be treated as hostile.
